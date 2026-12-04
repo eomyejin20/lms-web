@@ -1,0 +1,277 @@
+/* 시간표 화면 (MENU > 시간표, 과정관리 > 시간표) */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---------- 화면 제목 ---------- */
+.pageHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pageTitle {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: var(--tracking-title);
+}
+
+.pageDesc {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+.todayLabel {
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+/* ---------- 카드 ---------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px 28px 32px;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-title);
+}
+
+.cardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--color-bg-sky);
+}
+
+.cardIcon img {
+  width: 22px;
+  height: 22px;
+}
+
+.message {
+  padding: 40px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+/* ---------- 시간표 표 ---------- */
+.tableWrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-table);
+}
+
+.table {
+  width: 100%;
+  min-width: 880px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 11px;
+  text-align: center;
+}
+
+.table th,
+.table td {
+  padding: 10px 6px;
+  border-right: 1px solid var(--color-table-border);
+  border-bottom: 1px solid var(--color-table-border);
+}
+
+.table th:last-child,
+.table td:last-child {
+  border-right: none;
+}
+
+.table tbody tr:last-child th,
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table thead th {
+  background: var(--color-table-head);
+  font-weight: 700;
+}
+
+.dateHead {
+  width: 120px;
+}
+
+.time {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.dateCell {
+  font-weight: 600;
+  background: var(--color-surface);
+}
+
+.subject {
+  display: block;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.agenda {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-text-sub);
+}
+
+.empty {
+  color: var(--color-text-muted);
+}
+
+/* 오늘 줄 강조 */
+.today th,
+.today td {
+  background: var(--color-bg-sky);
+}
+
+.today .dateCell {
+  color: var(--color-accent);
+}
+
+/* ---------- 주간 시간표 ---------- */
+.weekInfo {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-text-sub);
+}
+
+.legendDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* ---------- 시간표 파일 등록 (관리 화면) ---------- */
+.uploadBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px dashed var(--color-table-border);
+  border-radius: var(--radius-md);
+}
+
+.filePlaceholder,
+.fileName {
+  flex: 1;
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filePlaceholder {
+  color: var(--color-text-muted);
+}
+
+.fileName {
+  font-weight: 600;
+}
+
+.fileButton,
+.uploadButton {
+  flex-shrink: 0;
+  padding: 8px 20px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fileButton {
+  border: 1px solid var(--color-accent);
+  background: var(--color-surface);
+  color: var(--color-accent);
+}
+
+.uploadButton {
+  border: none;
+  background: var(--color-accent);
+  color: var(--color-text-inverse);
+}
+
+.uploadButton:disabled {
+  background: var(--color-btn-disabled);
+  cursor: not-allowed;
+}
+
+.uploadHint {
+  font-size: 12px;
+  color: var(--color-text-sub);
+}
+
+.success {
+  font-size: 13px;
+  color: var(--color-accent);
+}
+
+.error {
+  font-size: 13px;
+  color: var(--color-error);
+}
+
+/* ---------- 전체 일정 펼치기 ---------- */
+.weekInfoRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toggleButton {
+  padding: 6px 14px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 전체 일정: 표 안에서만 세로 스크롤 */
+.scrollWrap {
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+/* 스크롤해도 1~8교시 머리 줄은 위에 고정 */
+.scrollWrap thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}

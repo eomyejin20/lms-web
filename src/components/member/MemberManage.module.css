@@ -1,0 +1,514 @@
+/* 회원 관리 — 검색 블럭 · 조회 결과 블럭 · 버튼 줄 · 등록/수정 폼 */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.pageTitle {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* ---------- 공통 입력 ---------- */
+.select,
+.input {
+  height: 34px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-table-border);
+  border-radius: 6px;
+}
+
+.select {
+  min-width: 250px;
+  padding-right: 34px;
+  appearance: none;
+  background-image: url('../../assets/icons/select-chevron.svg');
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+  cursor: pointer;
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.select:focus-visible,
+.input:focus-visible {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(0, 139, 255, 0.15);
+}
+
+.select:disabled,
+.input[readonly] {
+  color: var(--color-text-sub);
+  background-color: var(--color-input-bg);
+  cursor: not-allowed;
+}
+
+.select:disabled {
+  background-image: none;
+}
+
+.inputError {
+  border-color: var(--color-error);
+}
+
+/* ---------- 검색 블럭 ---------- */
+.searchCard {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 8px 16px 8px 8px;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.searchGrid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  min-width: 0;
+}
+
+.searchLabel {
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--color-table-head);
+  border-bottom: 1px solid var(--color-surface);
+}
+
+.searchField {
+  display: flex;
+  align-items: center;
+  padding: 3px 12px;
+  border-bottom: 1px solid var(--color-table-head);
+}
+
+.searchGrid > :nth-last-child(-n + 2) {
+  border-bottom: none;
+}
+
+.keywordInput {
+  width: 100%;
+  max-width: 930px;
+}
+
+.searchButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-shrink: 0;
+  width: 144px;
+  height: 46px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: var(--color-bg-sky);
+  border: 1.5px solid #7cc0ff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.searchButton:hover {
+  background: #e3f2ff;
+}
+
+/* ---------- 조회 결과 블럭 ---------- */
+.resultCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.resultHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.total {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.total strong {
+  font-weight: 700;
+}
+
+.notice {
+  margin-left: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-accent);
+}
+
+.pageSizeLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pageSizeSelect {
+  min-width: 76px;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+  border: 1px solid var(--color-table-border);
+  border-radius: 6px;
+}
+
+.table {
+  width: 100%;
+  min-width: 960px;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: center;
+  color: var(--color-text);
+}
+
+.table th,
+.table td {
+  padding: 10px 8px;
+  border-right: 1px solid var(--color-table-border);
+  border-bottom: 1px solid var(--color-table-border);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table th:last-child,
+.table td:last-child {
+  border-right: none;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.table th {
+  font-weight: 700;
+  background: var(--color-table-head);
+}
+
+.table tbody tr {
+  cursor: pointer;
+}
+
+.table tbody tr:hover td {
+  background: var(--color-bg-sky);
+}
+
+.table tbody tr.rowChecked td {
+  background: #e3f2ff;
+}
+
+/* 담당 과정은 여러 개일 수 있어 줄바꿈(\n) 구분 표시 */
+.table td.courseCell {
+  white-space: pre-line;
+  line-height: 1.45;
+}
+
+.empty {
+  padding: 32px 8px !important;
+  color: var(--color-text-sub);
+  cursor: default;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.failHigh {
+  font-weight: 700;
+  color: var(--color-error);
+}
+
+.lockBadge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+  border-radius: 4px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.pageButton {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-table-border);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pageButton:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.pageButtonActive {
+  font-weight: 700;
+  color: var(--color-text-inverse);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* ---------- 버튼 ---------- */
+.actionBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: -10px; /* 아래 폼과 붙여 보이도록 */
+}
+
+.actionRight {
+  display: flex;
+  gap: 10px;
+}
+
+.btnPrimary,
+.btnOutline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 22px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btnPrimary {
+  min-width: 84px;
+  color: var(--color-text-inverse);
+  background: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: #005ad0;
+}
+
+.btnOutline {
+  min-width: 84px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card-sm);
+}
+
+.btnOutline:hover:not(:disabled) {
+  border-color: var(--color-accent);
+  color: var(--color-primary);
+}
+
+.btnPrimary:disabled,
+.btnOutline:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btnIcon {
+  padding: 0 18px;
+}
+
+/* ---------- 등록/수정 폼 ---------- */
+.formPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 16px 14px;
+  background: var(--color-surface);
+  border: 1.5px solid #7cc0ff;
+  border-radius: var(--radius-md);
+}
+
+.formTitle {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 0 24px 0 140px;
+}
+
+.formLabel {
+  padding-top: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.required {
+  color: var(--color-error);
+}
+
+.formControl {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.formControl .input,
+.formControl .formSelect {
+  width: 100%;
+}
+
+.fieldError {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-error);
+}
+
+.formHint {
+  margin: 0;
+  padding-left: 292px;
+  font-size: 12px;
+  color: var(--color-text-sub);
+}
+
+.formError {
+  margin: 4px 0 0;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--color-error);
+  background: #fff1f1;
+  border-radius: 6px;
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* ---------- 임시 비밀번호 다이얼로그 ---------- */
+.dialog {
+  width: min(440px, calc(100vw - 32px));
+  padding: 28px 28px 24px;
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+}
+
+.dialog::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dialogTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.dialogDesc,
+.dialogNote {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text-sub);
+}
+
+.dialogNote {
+  font-size: 12px;
+}
+
+.tempPwdBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--color-input-bg);
+  border-radius: 8px;
+}
+
+.tempPwd {
+  flex: 1;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  user-select: all;
+  word-break: break-all;
+}
+
+/* ---------- 좁은 화면 ---------- */
+@media (max-width: 1100px) {
+  .searchCard {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .searchButton {
+    width: 100%;
+  }
+
+  .formRow {
+    padding: 0;
+  }
+
+  .formHint {
+    padding-left: 152px;
+  }
+}

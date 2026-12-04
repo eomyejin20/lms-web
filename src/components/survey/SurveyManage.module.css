@@ -1,0 +1,307 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px 28px 32px;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- 제목 ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.headerIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--color-bg-sky);
+}
+
+.headerIcon img {
+  width: 22px;
+  height: 22px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-title);
+}
+
+.desc {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--color-text-sub);
+}
+
+/* ---------- 설문 편집 / 배포 현황 ---------- */
+.viewTabs {
+  display: flex;
+  align-self: flex-start;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--color-bg-sky);
+}
+
+.viewTab,
+.viewTabActive {
+  padding: 7px 16px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-sub);
+  cursor: pointer;
+}
+
+.viewTabActive {
+  background: var(--color-surface);
+  color: var(--color-accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.viewTab:focus-visible,
+.viewTabActive:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- 과목 탭 ---------- */
+.groupBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.groupTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 2px;
+}
+
+.addGroupButton {
+  margin-bottom: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-accent);
+  border-radius: 8px;
+  background: var(--color-surface);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.groupHint {
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+.groupTab,
+.groupTabActive,
+.typeTab,
+.typeTabActive {
+  padding: 8px 10px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--color-text-sub);
+  cursor: pointer;
+}
+
+.groupTabActive,
+.typeTabActive {
+  border-bottom-color: var(--color-accent);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.typeTab:disabled,
+.typeTabActive:disabled {
+  border-bottom-color: transparent;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+/* 과목이 없을 때 보이는 잠긴 편집 영역. 누르면 과목부터 넣으라는 팝업 */
+.lockedArea {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lockedInput {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 38px;
+  color: var(--color-text-muted);
+}
+
+.lockedAdd {
+  align-self: flex-start;
+  height: 38px;
+  padding: 0 20px;
+  border: 1px solid var(--color-accent);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 36px;
+  color: var(--color-accent);
+}
+
+/* ---------- 사전/사후 패널 ---------- */
+.panel {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 24px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.typeBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.typeTabs {
+  display: flex;
+  gap: 4px;
+}
+
+/* ---------- 저장 상태 ---------- */
+.status,
+.statusError {
+  font-size: 12px;
+  color: var(--color-text-sub);
+}
+
+.statusError {
+  color: #f04452;
+}
+
+/* ---------- 설문 제목 ---------- */
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 20px;
+}
+
+.titleLabel {
+  flex: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.titleInput {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.titleInput::placeholder {
+  color: var(--color-text-muted);
+}
+
+.titleInput:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+/* ---------- 안내 ---------- */
+.empty,
+.error {
+  padding: 40px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+.error {
+  color: #f04452;
+}
+
+/* ---------- 하단 버튼 ---------- */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.actionGroup {
+  display: flex;
+  gap: 8px;
+}
+
+.primaryButton {
+  height: 38px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 8px;
+  background: var(--color-primary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-inverse);
+  cursor: pointer;
+}
+
+.primaryButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.secondaryButton {
+  height: 38px;
+  padding: 0 20px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--color-accent);
+  background: var(--color-surface);
+  color: var(--color-accent);
+}

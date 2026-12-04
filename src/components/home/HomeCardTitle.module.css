@@ -1,0 +1,13 @@
+.title {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: var(--tracking-title);
+  color: var(--color-text);
+}
+
+.title img {
+  flex-shrink: 0;
+}

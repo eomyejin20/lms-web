@@ -1,0 +1,470 @@
+/* 문제은행 화면 (설문관리·상담 화면과 같은 카드·탭·버튼 모양) */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px 28px 32px;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------- 제목 ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.headerIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--color-bg-sky);
+}
+
+.headerIcon img {
+  width: 22px;
+  height: 22px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-title);
+}
+
+.desc {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--color-text-sub);
+}
+
+/* ---------- 비밀번호 확인 ---------- */
+.passwordCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 56px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.passwordTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.passwordDesc {
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+.passwordForm {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  max-width: 380px;
+  margin-top: 8px;
+}
+
+/* ---------- 과목 탭 ---------- */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 2px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tab,
+.tabActive {
+  padding: 8px 12px;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+  color: var(--color-text-sub);
+}
+
+.tab:hover {
+  color: var(--color-text);
+}
+
+.tabActive {
+  border-bottom-color: var(--color-accent);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+/* ---------- 목록 위 버튼줄 ---------- */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.addButton {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-inverse);
+}
+
+.addButton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.count {
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+/* ---------- 문제 목록 ---------- */
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.item:first-child {
+  padding-top: 4px;
+}
+
+.itemActions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.smallButton,
+.smallButtonDanger {
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  font-size: 12px;
+  color: var(--color-text-sub);
+}
+
+.smallButton:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.smallButtonDanger:hover {
+  border-color: #f04452;
+  color: #f04452;
+}
+
+.typeLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.questionText {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.point {
+  font-weight: 500;
+  color: var(--color-text-sub);
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--color-text-sub);
+}
+
+.toggleButton {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+/* ---------- 내용보기 ---------- */
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-sky);
+}
+
+.subQuestion {
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.choiceList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.choice,
+.choiceCorrect {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.choiceCorrect {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.choiceNo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--color-table-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.correctBadge {
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  font-size: 11px;
+  color: var(--color-text-inverse);
+}
+
+.answerBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.answerLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.answerText {
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+/* ---------- 상태 문구 ---------- */
+.empty {
+  padding: 40px 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.error {
+  font-size: 13px;
+  color: #f04452;
+}
+
+/* ---------- 등록·수정 팝업 ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(25, 28, 28, 0.4);
+}
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 640px;
+  max-height: calc(100vh - 32px);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: 0 12px 32px rgba(25, 28, 28, 0.16);
+}
+
+.dialogTitle {
+  padding: 20px 24px 12px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.dialogBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 24px 8px;
+  overflow-y: auto;
+}
+
+.dialogFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 24px 20px;
+  border-top: 1px solid var(--color-border);
+}
+
+.fieldRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.fieldRow .field {
+  flex: 1 1 160px;
+}
+
+.field,
+.fieldSmall {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fieldSmall {
+  flex: 0 0 90px;
+}
+
+.fieldLabel {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fieldset legend {
+  margin-bottom: 6px;
+}
+
+.choiceInputRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.choiceInputRow .input {
+  flex: 1;
+}
+
+.counter {
+  align-self: flex-end;
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+/* ---------- 입력 칸 · 버튼 (공통) ---------- */
+.input,
+.textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0 12px;
+  border: 1px solid var(--color-table-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  font: inherit;
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.input {
+  height: 40px;
+}
+
+.textarea {
+  padding: 10px 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.input:focus,
+.textarea:focus {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+.input:disabled {
+  background: var(--color-table-head);
+  color: var(--color-text-sub);
+}
+
+.primaryButton,
+.outlineButton {
+  flex: none;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.primaryButton {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.primaryButton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.outlineButton {
+  border: 1px solid var(--color-accent);
+  background: var(--color-surface);
+  color: var(--color-accent);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

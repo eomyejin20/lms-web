@@ -1,0 +1,475 @@
+/* 색·간격은 Figma 면담일지(95:360) 값 */
+.detail {
+  --c-title: #18233d;
+  --c-text: #202b45;
+  --c-label: #3f4c6c;
+  --c-sub: #6e7893;
+  --c-empty: #929bb0;
+  --c-blue: #0868e8;
+  --c-blue-line: #1680ff;
+  --c-line: #e5ebf7;
+  --c-row-line: #eef2f9;
+  --c-soft: #f8faff;
+  --c-label-bg: #f5f8ff;
+  --c-blue-soft: #eaf3ff;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--c-text);
+}
+
+.summary,
+.section {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--c-line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.summary {
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+.section {
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+/* ---------- 면담일지 제목 · 기본 정보 ---------- */
+.docTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.docIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--c-blue-soft);
+  color: #0870f5;
+}
+
+.docTitle h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--c-title);
+}
+
+.docTitle p {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--c-sub);
+}
+
+.infoGrid {
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.infoRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.infoRow + .infoRow {
+  border-top: 1px solid var(--c-row-line);
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+}
+
+.field dt {
+  flex: none;
+  width: 92px;
+  padding: 12px 14px;
+  background: var(--c-label-bg);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--c-label);
+}
+
+.field dd {
+  min-width: 0;
+  padding: 12px 14px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 영역 제목 · 버튼 ---------- */
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 35px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--c-title);
+}
+
+.sectionTitle::before {
+  content: '';
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--c-blue);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.outlineButton,
+.primaryButton,
+.ghostButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 35px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.outlineButton {
+  border: 1.5px solid var(--c-blue-line);
+  background: #fff;
+  color: var(--c-blue);
+}
+
+.primaryButton {
+  border: none;
+  background: var(--c-blue);
+  color: #fff;
+}
+
+.ghostButton {
+  border: 1px solid var(--c-line);
+  background: #fff;
+  color: var(--c-sub);
+}
+
+.textButton,
+.textButtonDanger {
+  padding: 4px 8px;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  color: var(--c-sub);
+  cursor: pointer;
+}
+
+.textButtonDanger {
+  color: #f04452;
+}
+
+.outlineButton:disabled,
+.primaryButton:disabled,
+.ghostButton:disabled,
+.textButton:disabled,
+.textButtonDanger:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- 역량 수준 진단 ---------- */
+.stages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+}
+
+.stageName {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--c-title);
+}
+
+.fieldLabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--c-label);
+}
+
+.stageText,
+.stageTextEmpty,
+.stageInput {
+  min-height: 120px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--c-soft);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.stageTextEmpty {
+  color: var(--c-empty);
+}
+
+/* ---------- 성적 ---------- */
+.scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.scoreTile,
+.scoreTileStrong {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--c-soft);
+}
+
+.scoreTileStrong {
+  background: var(--c-blue-soft);
+}
+
+.scoreTile span,
+.scoreTileStrong span {
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--c-sub);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scoreTile strong,
+.scoreTileStrong strong {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--c-title);
+}
+
+.scoreTileStrong strong {
+  color: var(--c-blue);
+}
+
+/* ---------- 상담내용 ---------- */
+.logs {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.logItem + .logItem {
+  border-top: 1px solid var(--c-row-line);
+}
+
+.logRow,
+.logRowOpen {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 13px 16px;
+  border: none;
+  background: #fff;
+  font: inherit;
+  text-align: left;
+  color: var(--c-text);
+  cursor: pointer;
+}
+
+.logRow:hover,
+.logRowOpen {
+  background: var(--c-soft);
+}
+
+.logRow:disabled,
+.logRowOpen:disabled {
+  cursor: default;
+}
+
+.logRow:focus-visible,
+.logRowOpen:focus-visible {
+  outline: 2px solid var(--c-blue-line);
+  outline-offset: -2px;
+}
+
+.logRow > svg,
+.logRowOpen > svg {
+  flex: none;
+  color: var(--c-sub);
+  transition: transform 0.15s;
+}
+
+.logRowOpen > svg {
+  transform: rotate(180deg);
+}
+
+.logDate {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--c-label);
+}
+
+.logDate svg {
+  color: var(--c-blue);
+}
+
+/* 줄바꿈이 있어도 한 줄로 이어 보이고, 넘치면 … */
+.logPreview {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 12px;
+  border-top: 1px dashed var(--c-line);
+}
+
+.logCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.logModified {
+  margin-right: auto;
+  font-size: 12px;
+  color: var(--c-empty);
+}
+
+.logText {
+  font-size: 14px;
+  line-height: 22px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.logActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+/* ---------- 종합의견 ---------- */
+.opinionText,
+.opinionTextEmpty,
+.opinionInput {
+  min-height: 96px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  background: var(--c-soft);
+  font-size: 14px;
+  line-height: 24px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.opinionTextEmpty {
+  color: var(--c-empty);
+}
+
+/* ---------- 입력 칸 ---------- */
+.stageInput,
+.logInput,
+.opinionInput {
+  width: 100%;
+  border: 1px solid var(--c-line);
+  font-family: inherit;
+  color: var(--c-text);
+  resize: vertical;
+}
+
+.logInput {
+  min-height: 110px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.stageInput:focus,
+.logInput:focus,
+.opinionInput:focus {
+  border-color: var(--c-blue-line);
+  outline: none;
+}
+
+/* ---------- 상태 ---------- */
+.error {
+  font-size: 13px;
+  color: #f04452;
+}
+
+.emptyText {
+  font-size: 14px;
+  color: var(--c-empty);
+}
+
+.info,
+.loadError {
+  padding: 40px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--c-sub);
+}
+
+.loadError {
+  color: #f04452;
+}
+
+@media (max-width: 900px) {
+  .infoRow,
+  .stages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

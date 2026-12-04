@@ -1,0 +1,537 @@
+/* CourseManagePage.module.css */
+
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 600px;
+  height: calc(100vh - 200px);
+  box-sizing: border-box;
+  background-color: transparent;
+}
+
+/* 상단 헤더 */
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0 16px 0;
+  flex-shrink: 0;
+}
+
+.titleArea h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.titleArea p {
+  margin: 4px 0 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* 3단 패널 레이아웃 컨테이너 */
+.panelLayout {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  flex: 1 1 0;
+  min-height: 0;
+  height: 0;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* 각 패널 컬럼 규격 */
+.panelCol1 {
+  width: 320px;
+  flex-shrink: 0;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.panelCol2 {
+  width: 380px;
+  flex-shrink: 0;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.panelCol3 {
+  flex: 1 1 0;
+  min-width: 340px;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 공통 패널 박스 */
+.panelBox {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.panelHeader {
+  min-height: 54px;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  background: #f8fafc;
+}
+
+.panelTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panelBadge {
+  font-size: 11px;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: #475569;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+
+.panelBody {
+  flex: 1 1 0;
+  min-height: 0;
+  height: 0;
+  overflow-y: auto;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.panelFooter {
+  padding: 12px 16px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  background: #f8fafc;
+  flex-shrink: 0;
+}
+
+/* 1단: 과정 목록 관련 */
+.listPanelBody {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px 0 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.listControls {
+  flex-shrink: 0;
+}
+
+.courseListScroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2px 4px 16px 2px;
+  box-sizing: border-box;
+}
+
+.statusFilterRow {
+  display: flex;
+  gap: 4px;
+  background: #f1f5f9;
+  padding: 3px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.filterBtn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 5px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: center;
+}
+
+.filterBtnActive {
+  background: #ffffff;
+  color: #0284c7;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.searchRow {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 12px;
+  outline: none;
+}
+
+.searchInput:focus {
+  border-color: #0284c7;
+}
+
+.courseList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.courseCard {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 12px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.courseCard:hover {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+.courseCardActive {
+  border-color: #0284c7 !important;
+  background: #f0f9ff !important;
+  box-shadow: 0 0 0 1px #0284c7;
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.cardTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.cardPeriod {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.cardStats {
+  display: flex;
+  gap: 8px;
+  font-size: 11px;
+  color: #475569;
+}
+
+.statItem {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* 상태 뱃지 */
+.statusBadge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.statusReady {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.statusRunning {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.statusFinished {
+  background: #f1f5f9;
+  color: #94a3b8;
+}
+
+/* 2단: 상세 폼 */
+.formGroup {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.formLabel {
+  display: flex;
+  align-items: center;
+  min-height: 26px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.formLabelReq {
+  color: #ef4444;
+  margin-left: 2px;
+}
+
+.formInput,
+.formSelect {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #1e293b;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.formInput:focus,
+.formSelect:focus {
+  border-color: #0284c7;
+}
+
+.formInput[readonly],
+.formInput:disabled {
+  background-color: #f1f5f9;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.helpText {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+.metaRow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: #f8fafc;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  margin-top: 10px;
+}
+
+.metaItem {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #64748b;
+}
+
+/* 3단: 우측 배정 패널 (상: 강사, 하: 수강생) */
+.assignWrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 16px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.assignSection {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.assignSectionTutor {
+  height: 240px;
+  flex-shrink: 0;
+}
+
+.assignSectionStudent {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.emptyBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 120px;
+  color: #94a3b8;
+  font-size: 13px;
+  gap: 8px;
+}
+
+/* 공통 버튼 */
+.btn {
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.btnPrimary {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.btnPrimary:hover {
+  background: #0369a1;
+}
+
+.btnSecondary {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+.btnSecondary:hover {
+  background: #f1f5f9;
+}
+
+.btnOutline {
+  background: #ffffff;
+  border-color: #0284c7;
+  color: #0284c7;
+}
+
+.btnOutline:hover {
+  background: #f0f9ff;
+  border-color: #0369a1;
+  color: #0369a1;
+}
+
+.btnDanger {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.btnDanger:hover {
+  background: #dc2626;
+}
+
+.btnSmall {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+/* 3단 멤버 목록 및 해제 액션 */
+.memberListCol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.memberRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #ffffff;
+  transition: all 0.15s ease;
+}
+
+.memberRow:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.memberLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.memberNameText {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.memberLoginIdText {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.memberRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.memberDate {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.btnRemove {
+  border: 1px solid #fecaca;
+  background: #fff5f5;
+  color: #ef4444;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btnRemove:hover {
+  background: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+}

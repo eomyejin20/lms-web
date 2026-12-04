@@ -1,0 +1,147 @@
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.titleRow,
+.fieldRow,
+.optionRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.number {
+  flex: none;
+  min-width: 20px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.label {
+  flex: none;
+  width: 68px;
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+.input,
+.select {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: var(--color-surface);
+  font: inherit;
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.select {
+  width: 160px;
+  cursor: pointer;
+}
+
+.input:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.deleteButton,
+.addButton {
+  flex: none;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: var(--color-surface);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.deleteButton {
+  border: 1px solid #f04452;
+  color: #f04452;
+}
+
+.deleteButton:disabled {
+  border-color: var(--color-border);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.addButton {
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+}
+
+.input.invalid,
+.select.invalid {
+  border-color: #f04452;
+  background: #fff5f6;
+}
+
+.errorText {
+  margin: -4px 0 0 32px;
+  font-size: 12px;
+  color: #f04452;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.fieldRow:has(.options) {
+  align-items: flex-start;
+}
+
+.fieldRow:has(.options) .label {
+  line-height: 38px;
+}
+
+/* 선택지: [추가]를 누르면 옆으로 나란히 늘어나고, 줄이 차면 다음 줄로 넘어감 */
+.options {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.options .optionRow {
+  gap: 6px;
+  width: 300px;
+}
+
+.radio,
+.checkbox {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--color-text-sub);
+}
+
+.radio {
+  border-radius: 50%;
+}
+
+.checkbox {
+  border-radius: 3px;
+}

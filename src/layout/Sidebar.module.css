@@ -1,0 +1,254 @@
+.sidebar {
+  --menu-left-inset: 21px;
+  --menu-right-inset: 20px;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: var(--sidebar-width);
+  height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: none; /* 낮은 화면에서 스크롤은 되지만 스크롤바는 숨김 */
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.sidebar::-webkit-scrollbar {
+  display: none;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  height: var(--header-height);
+  padding-left: 22px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 28px;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+/* ---------- 프로필 ---------- */
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 14px;
+  font-weight: 700;
+}
+
+.role {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 16px;
+}
+
+.name {
+  margin-top: 4px;
+  font-size: 24px;
+  line-height: 28px;
+}
+
+/* ---------- 메뉴 ----------
+ * MENU + SYSTEM MENU + 드롭다운을 모두 펼쳐도 스크롤 없이 보이도록 간격을 촘촘하게 잡음
+ * (전체 높이 약 880px) */
+.accountMenus {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.sectionLabel {
+  margin: 14px 0 0 22px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: var(--tracking-title);
+  text-transform: uppercase;
+  color: var(--color-bg-sky);
+  opacity: 0.7;
+}
+
+.mainMenus {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.systemLabel {
+  margin-top: 16px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  /* width: 180px; */
+  width: calc(100% - var(--menu-left-inset) - var(--menu-right-inset));
+  height: 34px;
+  /* margin-left: 21px; */
+  margin-left: var(--menu-left-inset);
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: var(--tracking-title);
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.item:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--color-surface);
+  outline-offset: 2px;
+}
+
+.account,
+.main {
+  gap: 9px;
+  padding-left: 21px;
+}
+
+.active,
+.active:hover {
+  background: var(--color-surface);
+  color: var(--color-accent);
+}
+
+/* 아이콘: 시안 SVG를 mask로 사용해 텍스트 색상을 그대로 따름 */
+.icon {
+  flex-shrink: 0;
+  background-color: currentColor;
+  -webkit-mask: var(--icon-url) center / contain no-repeat;
+  mask: var(--icon-url) center / contain no-repeat;
+}
+
+.account .icon,
+.main .icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- 드롭다운 그룹 (과정관리) ---------- */
+.groupToggle {
+  text-align: left;
+}
+
+/* 펼쳐진 그룹: 반투명 흰 배경 + 굵은 글씨 (시안 Sidebar 105:2659) */
+.groupOpen,
+.groupOpen:hover {
+  background: rgba(255, 255, 255, 0.17);
+  font-weight: 700;
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: 12px;
+  height: 7px;
+  margin: 0 16px 0 auto;
+  background-color: currentColor;
+  -webkit-mask: var(--icon-url) center / contain no-repeat;
+  mask: var(--icon-url) center / contain no-repeat;
+  transition: transform 0.2s ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+/* 하위 메뉴: 담당 과정 아이콘 중심선(x=53px) 바로 아래 세로 트리 라인 + 항목마다 점 */
+.subMenus {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.subMenus::before {
+  content: '';
+  position: absolute;
+  top: 17px;
+  bottom: 17px;
+  left: 53px;
+  width: 1.5px;
+  background: var(--color-text-inverse);
+  opacity: 0.6;
+}
+
+.subItem {
+  position: relative;
+  padding-left: 0;
+}
+
+.subItem::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50.5px;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: var(--color-text-inverse);
+  opacity: 0.9;
+}
+
+.sub {
+  --menu-left-inset: 66px;
+  gap: 8px;
+  /* width: 140px; */
+  height: 34px;
+  /* margin-left: 66px; */
+  padding-left: 10px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.sub .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.sub.active {
+  font-weight: 700;
+}
+
+/* ---------- 로그아웃 ---------- */
+.logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+  width: 180px;
+  height: 38px;
+  margin: auto 0 20px 21px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-sky);
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 0.3px;
+}
+
+.logout:hover {
+  background: var(--color-surface);
+}
+
+/* 화면이 낮아도 마지막 메뉴와 로그아웃 버튼이 붙지 않도록 최소 간격 확보 */
+.nav {
+  padding-bottom: 16px;
+}

@@ -1,0 +1,182 @@
+/* 성적 화면 (담당 과정 > 성적 / MENU > 성적) */
+
+/* ---------- 요약 숫자 ---------- */
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.summaryItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-sky);
+}
+
+.summaryLabel {
+  font-size: 12px;
+  color: var(--color-text-sub);
+}
+
+.summaryValue {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.summaryValueAccent {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.summaryUnit {
+  margin-left: 2px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-text-sub);
+}
+
+/* ---------- 기수 성적표 (수강생 × 시험) ---------- */
+.boardWrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-table);
+}
+
+.board {
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  color: #000;
+}
+
+.board th,
+.board td {
+  padding: 10px 12px;
+  border-right: 1px solid var(--color-table-border);
+  border-bottom: 1px solid var(--color-table-border);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.board thead th {
+  background: var(--color-table-head);
+  font-weight: 700;
+  vertical-align: top;
+}
+
+/* 첫 칸(수강생 이름)은 가로로 밀어도 고정 */
+.board th:first-child,
+.board td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 140px;
+  text-align: left;
+  background: var(--color-surface);
+}
+
+.board thead th:first-child {
+  background: var(--color-table-head);
+}
+
+.board tbody tr:hover td {
+  background: var(--color-bg-sky);
+}
+
+.board tfoot td,
+.board tfoot th {
+  background: var(--color-table-head);
+  font-weight: 700;
+}
+
+.examHead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 110px;
+}
+
+.examName {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.examMeta {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--color-text-sub);
+}
+
+.studentName {
+  font-weight: 700;
+}
+
+.loginId {
+  margin-left: 6px;
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+/* 점수 칸 (누르면 그 학생의 답안지) */
+.cellButton {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 56px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+}
+
+.cellButton:hover {
+  background: var(--color-surface);
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.cellNone {
+  color: var(--color-text-muted);
+}
+
+.cellPending {
+  color: var(--color-accent);
+}
+
+.cellSub {
+  font-size: 10px;
+  color: var(--color-text-muted);
+}
+
+.average {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+/* ---------- 내 성적 표 (DataTable 칸 너비 조정) ---------- */
+.myTable th:nth-child(1) {
+  width: 56px;
+}
+.myTable th:nth-child(2) {
+  width: auto;
+}
+.myTable th:nth-child(3),
+.myTable th:nth-child(4) {
+  width: 100px;
+}
+.myTable th:nth-child(n + 5) {
+  width: 100px;
+}
+
+.myTable td:first-child,
+.myTable td:nth-child(n + 3) {
+  text-align: center;
+}

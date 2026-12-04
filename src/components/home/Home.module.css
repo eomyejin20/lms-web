@@ -1,0 +1,31 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+}
+
+.topRow {
+  display: grid;
+  grid-template-columns: minmax(300px, 352fr) minmax(0, 820fr);
+  gap: var(--content-gap);
+}
+
+.bottomRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 31px;
+}
+
+.boards {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+@media (max-width: 1200px) {
+  .topRow,
+  .bottomRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,81 @@
+.card {
+  padding: 40px 30px;
+  background: var(--color-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  color: var(--color-text-inverse);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-left: 2px;
+}
+
+.name {
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 25px;
+}
+
+.memberNo {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 25px;
+}
+
+.badge {
+  flex-shrink: 0;
+  padding: 4.5px 13.5px;
+  border-radius: 999px;
+  background: var(--color-badge-bg);
+  font-size: 12.32px;
+  font-weight: 700;
+  line-height: 18.48px;
+  letter-spacing: 0.616px;
+  white-space: nowrap;
+}
+
+.badge:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.lastLogin {
+  margin-top: 16px;
+  padding-left: 2px;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--color-bg-sky);
+}
+
+.divider {
+  margin: 22px 0 0 1.5px;
+  border: 0;
+  border-top: 1px solid var(--color-divider-inverse);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 21px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 93px 1fr;
+}
+
+.row dt {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.row dd {
+  font-weight: 600;
+  word-break: break-all;
+}

@@ -1,0 +1,76 @@
+/* DataTable은 칸 너비가 모두 같아서 설문 명 칸은 넓히고 숫자 칸은 좁힌다. */
+.table th:nth-child(1) {
+  width: 64px;
+}
+.table th:nth-child(2) {
+  width: auto;
+}
+.table th:nth-child(3),
+.table th:nth-child(4) {
+  width: 110px;
+}
+.table th:nth-child(5),
+.table th:nth-child(6) {
+  width: 90px;
+}
+.table th:nth-child(7) {
+  width: 120px;
+}
+
+.table td:first-child,
+.table td:nth-child(n + 5) {
+  text-align: center;
+}
+
+.joinButton,
+.doneButton {
+  height: 28px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.joinButton {
+  border: none;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.doneButton {
+  border: 1px solid var(--color-border);
+  background: var(--color-badge-bg);
+  color: var(--color-text-sub);
+}
+
+.joinButton:focus-visible,
+.doneButton:focus-visible,
+.retryButton:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 0;
+  font-size: 13px;
+  color: #f04452;
+}
+
+.retryButton {
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid var(--color-accent);
+  border-radius: 6px;
+  background: var(--color-surface);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-accent);
+  cursor: pointer;
+}

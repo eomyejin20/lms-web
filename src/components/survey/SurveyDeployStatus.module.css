@@ -1,0 +1,81 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--color-text-sub);
+}
+
+/* 설문 명 칸은 넓히고 숫자 칸은 좁힌다. */
+.table th:nth-child(1) {
+  width: 64px;
+}
+.table th:nth-child(2) {
+  width: auto;
+}
+.table th:nth-child(3),
+.table th:nth-child(4) {
+  width: 110px;
+}
+.table th:nth-child(5),
+.table th:nth-child(6) {
+  width: 90px;
+}
+.table th:nth-child(7) {
+  width: 120px;
+}
+
+.table td:first-child,
+.table td:nth-child(n + 5) {
+  text-align: center;
+}
+
+.cancelButton,
+.cancelButtonOff {
+  height: 28px;
+  padding: 0 14px;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cancelButton {
+  border: 1px solid #f04452;
+  background: var(--color-surface);
+  color: #f04452;
+}
+
+/* 응답이 있어 취소 불가. 누르면 이유 안내 */
+.cancelButtonOff {
+  border: 1px solid var(--color-border);
+  background: var(--color-badge-bg);
+  color: var(--color-text-muted);
+}
+
+.cancelButton:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.cancelButton:focus-visible,
+.cancelButtonOff:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.info,
+.error {
+  padding: 40px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+.error {
+  color: #f04452;
+}

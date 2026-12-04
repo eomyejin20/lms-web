@@ -1,0 +1,14 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 362px;
+  padding: 34px 38px 32px;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card-sm);
+}
+
+.table {
+  flex: 1;
+  margin-top: 30px;
+}

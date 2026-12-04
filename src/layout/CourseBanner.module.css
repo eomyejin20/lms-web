@@ -1,0 +1,81 @@
+/* 왼쪽(과정 이름·기간) + 오른쪽(과정 선택 드롭다운) */
+.banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 200px;
+  padding: 65px 30px 40px;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 0;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.statusReady {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.statusRunning {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.statusFinished {
+  background: #f1f5f9;
+  color: #94a3b8;
+}
+
+.title,
+.period {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.0063;
+}
+
+.title {
+  color: var(--color-text);
+}
+
+.period {
+  color: var(--color-text-muted);
+}
+
+/* 과정 선택 드롭다운 스타일은 CoursePicker.module.css */
+
+@media (max-width: 768px) {
+  .banner {
+    flex-direction: column;
+  }
+
+  .title,
+  .period {
+    font-size: 24px;
+  }
+}

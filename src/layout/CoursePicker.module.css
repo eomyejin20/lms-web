@@ -1,0 +1,94 @@
+/* 과정 선택 드롭다운: 흰 배경 · 검은 글자 · 파란 테두리 */
+.picker {
+  position: relative;
+  flex-shrink: 0;
+  width: 280px;
+  max-width: 100%;
+}
+
+/* 닫혀 있을 때 보이는 버튼 (오른쪽 화살표는 assets 아이콘) */
+.trigger {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  padding: 0 40px 0 12px;
+  border: 1.5px solid var(--color-accent);
+  border-radius: 8px;
+  background: var(--color-surface) url('../assets/icons/select-chevron.svg') no-repeat right 12px
+    center / 18px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.triggerText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 펼친 목록 */
+.list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 4px 0;
+  margin: 0;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.option {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.groupHeader {
+  padding: 8px 12px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-muted, #64748b);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: none;
+}
+
+.groupHeader:first-child {
+  border-top: none;
+  padding-top: 4px;
+}
+
+/* 마우스·키보드로 가리키는 항목 (흰 배경 유지, 글자만 파란색) */
+.active {
+  color: var(--color-accent);
+}
+
+@media (max-width: 768px) {
+  .picker {
+    width: 100%;
+  }
+}

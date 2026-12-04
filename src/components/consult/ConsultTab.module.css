@@ -1,0 +1,149 @@
+/* 패널·탭 색과 간격은 Figma 상담목록(95:503) 값 */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 8px 20px 20px;
+  border: 1px solid #e5ebf7;
+  border-radius: 12px;
+  background: #fbfcff;
+}
+
+/* ---------- 비밀번호 확인 ---------- */
+.passwordCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 56px 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.passwordTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.passwordDesc {
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+.passwordForm {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.passwordInput {
+  width: 300px;
+  max-width: 60vw;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--color-table-border);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.passwordInput:focus {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+.primaryButton,
+.outlineButton {
+  padding: 0 18px;
+  height: 40px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primaryButton {
+  border: none;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.outlineButton {
+  border: 1px solid var(--color-accent);
+  background: var(--color-surface);
+  color: var(--color-accent);
+}
+
+.primaryButton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.error {
+  font-size: 13px;
+  color: #f04452;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- 종합 의견 표 ---------- */
+.opinionTable th:nth-child(1) {
+  width: 64px;
+}
+
+.opinionTable th:nth-child(2) {
+  width: 120px;
+}
+
+.nameLink,
+.nameLinkActive {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: #0868e8;
+  cursor: pointer;
+}
+
+.nameLink:hover,
+.nameLinkActive {
+  text-decoration: underline;
+}
+
+/* 지금 면담일지를 보고 있는 수강생 */
+.nameLinkActive {
+  text-underline-offset: 3px;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+/* ---------- 상태 ---------- */
+.info {
+  padding: 40px 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+.errorBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 0;
+  font-size: 13px;
+  color: #f04452;
+}

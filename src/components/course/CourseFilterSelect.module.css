@@ -1,0 +1,70 @@
+/* 과정관리 목록 커리큘럼 필터 드롭다운 (CoursePicker와 동일한 커스텀 드롭다운 스타일, width 100%) */
+.picker {
+  position: relative;
+  width: 100%;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 36px;
+  padding: 0 36px 0 10px;
+  border: 1.5px solid var(--color-accent, #008bff);
+  border-radius: 8px;
+  background: var(--color-surface, #ffffff) url('../../assets/icons/select-chevron.svg') no-repeat right 10px
+    center / 16px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--color-text, #191c1c);
+  text-align: left;
+  cursor: pointer;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--color-accent, #008bff);
+  outline-offset: 2px;
+}
+
+.triggerText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 4px 0;
+  margin: 0;
+  list-style: none;
+  border: 1px solid var(--color-border, #e2e2e2);
+  border-radius: 8px;
+  background: var(--color-surface, #ffffff);
+  box-shadow: var(--shadow-card, 0 4px 12px rgba(0, 0, 0, 0.08));
+}
+
+.option {
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--color-text, #191c1c);
+  background: var(--color-surface, #ffffff);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.active {
+  color: var(--color-accent, #008bff);
+}
+
+.option[aria-selected='true'] {
+  font-weight: 700;
+  color: var(--color-accent, #008bff);
+}
